@@ -22,6 +22,7 @@ void main() {
       expect(student.guardianPhone, isNull);
 
       final samples = StudentModel.sampleStudents();
+      expect(samples.length, greaterThanOrEqualTo(8));
       final missingPhoneCount =
           samples.where((s) => s.guardianPhone == null).length;
       expect(missingPhoneCount, greaterThanOrEqualTo(2));
