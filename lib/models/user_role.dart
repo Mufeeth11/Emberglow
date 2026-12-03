@@ -9,3 +9,4 @@ enum UserRole {
 
   bool get isAdmin => this == UserRole.schoolAdmin;
 }
+

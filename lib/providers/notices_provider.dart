@@ -49,3 +49,4 @@ class NoticesProvider extends ChangeNotifier {
     notifyListeners();
   }
 }
+

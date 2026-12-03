@@ -86,3 +86,4 @@ GoRouter createAppRouter({
     ],
   );
 }
+
