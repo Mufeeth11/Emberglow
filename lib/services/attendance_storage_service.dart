@@ -6,8 +6,11 @@ import '../models/student_model.dart';
 
 /// Persists and restores student attendance records locally as JSON.
 class AttendanceStorageService {
-  AttendanceStorageService({SharedPreferences? preferences})
-      : _preferences = preferences;
+  factory AttendanceStorageService({SharedPreferences? preferences}) {
+    return AttendanceStorageService._(preferences);
+  }
+
+  AttendanceStorageService._(this._preferences);
 
   static const String _attendanceKey = 'hiskool_attendance_students_v1';
   static const String _lastSavedKey = 'hiskool_attendance_last_saved_v1';
@@ -90,3 +93,4 @@ class AttendanceStorageService {
     return const JsonEncoder.withIndent('  ').convert(payload);
   }
 }
+
