@@ -35,6 +35,7 @@ class HomeShellScreen extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isWide = constraints.maxWidth >= 600;
+        final hasWideAppBarActions = constraints.maxWidth >= 760;
 
         return Scaffold(
           appBar: AppBar(
@@ -47,14 +48,17 @@ class HomeShellScreen extends StatelessWidget {
                   color: colorScheme.primary,
                 ),
                 const SizedBox(width: 8),
-                const Text(
-                  'HiSkool',
-                  style: TextStyle(fontWeight: FontWeight.w700),
+                const Flexible(
+                  child: Text(
+                    'HiSkool',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
                 ),
               ],
             ),
             actions: <Widget>[
-              if (isWide) ...<Widget>[
+              if (hasWideAppBarActions) ...<Widget>[
                 _WideRoleSwitcher(
                   activeRole: roleProvider.role,
                   onChanged: roleProvider.setRole,
